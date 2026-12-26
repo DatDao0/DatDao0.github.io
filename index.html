@@ -60,6 +60,10 @@
   @media (max-width: 68rem) { .columns { grid-template-columns: 1fr; gap: 0; } }
   @media (max-width: 30rem) { .graphs { grid-template-columns: 1fr; } }
   .links { display: flex; flex-wrap: wrap; gap: 1.25rem; width: fit-content; margin-top: .75rem; background: var(--bg); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .75rem 0; }
+  .split img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .split nav { display: flex; flex-direction: column; justify-content: space-evenly; align-items: flex-start; padding-left: 1.5rem; font-size: 1.15rem; }
+  @media (max-width: 30rem) { .split { grid-template-columns: 1fr; } .split nav { gap: .75rem; padding-left: 0; } }
 </style>
 </head>
 <body>
@@ -103,7 +107,7 @@
   <div class="project">
     <h3>Typing</h3>
     <p>I enjoy typing for fun :)</p>
-    <a href="https://monkeytype.com/profile/1">My Monkeytype profile</a>
+    <a href="https://monkeytype.com/profile/1.">My Monkeytype profile</a>
   </div>
   <div class="project">
     <h3>Mechanical keyboards</h3>
@@ -128,9 +132,14 @@
       <li>Deaths: R² = 0.981, off by about 7 deaths on average. The fit ends at about 234 vs. 249 recorded (6% low).</li>
     </ul>
     <p>We began with fixed rates, then let transmission and mortality decline over time. It was a learning project, and AI tools helped along the way, so <strong>I put in the time to read the code line by line until I understood it, and wrote the analysis of how it works on my own.</strong> I also made the abstract and poster, and was the primary presenter at the 47th Annual Central California Research Symposium at Fresno State.</p>
-    <a href="https://colab.research.google.com/github/DatDao0/DatDao0.github.io/blob/main/covid-sird.ipynb">Colab notebook</a>
-    <a href="https://docs.google.com/document/d/18dsqnHdYvA7lTCKeCEplFoTvhRJ6hRgd3l5WVLyGR4s/edit">My line-by-line code analysis</a>
-    <a href="https://docs.google.com/presentation/d/1UEKL8p6bBPt_AFs5kEQOFCi1UhryU5hmzu3k_EZCwEk/edit">Poster</a>
+    <div class="split">
+      <figure class="graph"><img src="symposium.jpg" alt="Presenting our SIRD model poster at the research symposium"><figcaption>My teammate and I presenting at the symposium</figcaption></figure>
+      <nav>
+        <a href="https://colab.research.google.com/github/DatDao0/DatDao0.github.io/blob/main/covid-sird.ipynb">Colab notebook</a>
+        <a href="https://docs.google.com/document/d/18dsqnHdYvA7lTCKeCEplFoTvhRJ6hRgd3l5WVLyGR4s/edit">My line-by-line code analysis</a>
+        <a href="https://docs.google.com/presentation/d/1UEKL8p6bBPt_AFs5kEQOFCi1UhryU5hmzu3k_EZCwEk/edit">Poster</a>
+      </nav>
+    </div>
   </div>
   <div class="project">
     <h3>A Study in Pink, in C++</h3>
