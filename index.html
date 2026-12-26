@@ -119,14 +119,13 @@
     <h3>Modeling COVID-19 in Tulare County</h3>
     <p>How well can four differential equations describe a real outbreak? A teammate and I fit an SIRD model in Python to county case and death data starting April 2020.</p>
     <div class="graphs">
-      <figure class="graph"><a href="cases-final.png"><img src="cases-final.png" alt="Cases: final fit"></a><figcaption>Cases: final fit</figcaption></figure>
-      <figure class="graph"><a href="deaths-final.png"><img src="deaths-final.png" alt="Deaths: final fit"></a><figcaption>Deaths: final fit</figcaption></figure>
+      <figure class="graph"><a href="cases-final.png"><img src="cases-final.png" alt="Cases: final fit"></a><figcaption>Cumulative cases: final fit</figcaption></figure>
+      <figure class="graph"><a href="deaths-final.png"><img src="deaths-final.png" alt="Deaths: final fit"></a><figcaption>Cumulative deaths: final fit</figcaption></figure>
     </div>
-    <p><strong>Final results</strong> (about 160 days from April 1, 2020):</p>
+    <p><strong>Brief final results:</strong></p>
     <ul>
-      <li>With rates that decline over time, the model follows both curves much more closely than with constant rates.</li>
-      <li>Cases at the end: about 15,760 fitted vs. 14,700 recorded (7% high).</li>
-      <li>Deaths at the end: about 234 fitted vs. 249 recorded (6% low).</li>
+      <li>Cases: R² = 0.996, off by about 240 cases on average. The fit ends at about 15,760 vs. 14,700 recorded (7% high).</li>
+      <li>Deaths: R² = 0.981, off by about 7 deaths on average. The fit ends at about 234 vs. 249 recorded (6% low).</li>
     </ul>
     <p>We began with fixed rates, then let transmission and mortality decline over time. It was a learning project, and AI tools helped along the way, so <strong>I put in the time to read the code line by line until I understood it, and wrote the analysis of how it works on my own.</strong> I also made the abstract and poster, and was the primary presenter at the 47th Annual Central California Research Symposium at Fresno State.</p>
     <a href="https://colab.research.google.com/github/DatDao0/DatDao0.github.io/blob/main/covid-sird.ipynb">Colab notebook</a>
@@ -144,9 +143,10 @@
       <li>Counting frequencies with arrays to find the most common password</li>
       <li>Testing and debugging against an automated checker</li>
     </ul>
+    <p>Here are some sample outputs from my solution on the assignment’s examples. Since this is material from a university I don’t attend, I haven’t posted my code or the assignment on GitHub. These results are a demonstration of the work I did on my own.</p>
     <div class="graphs">
-      <figure class="graph"><a href="cpp-grid.png"><img src="cpp-grid.png" alt="Sample output for one task: the taxi-chase grid (E3 = 59)"></a><figcaption>Sample output for one task: the taxi-chase grid (E3 = 59)</figcaption></figure>
-      <figure class="graph"><a href="cpp-runs.png"><img src="cpp-runs.png" alt="Sample output from my functions on the assignment’s examples"></a><figcaption>Sample output from my functions on the assignment’s examples</figcaption></figure>
+      <figure class="graph"><a href="cpp-grid.png"><img src="cpp-grid.png" alt="Sample output for one task: the taxi-chase grid (E3 = 59)"></a></figure>
+      <figure class="graph"><a href="cpp-runs.png"><img src="cpp-runs.png" alt="Sample output from my functions on the assignment’s examples"></a></figure>
     </div>
     <p>My solution passed all 500 cases in the provided test checker.</p>
   </div>
