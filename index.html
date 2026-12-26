@@ -19,7 +19,7 @@
     margin: 0; background: var(--bg); color: var(--text);
     font: 1.05rem/1.6 "Bricolage Grotesque", system-ui, sans-serif;
   }
-  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+  .wrap { padding: 0 clamp(1.25rem, 4vw, 4rem); }
   header {
     padding: 5rem 0 3rem; border-bottom: 1px solid var(--line);
     background-image: linear-gradient(var(--line) 1px, transparent 1px),
@@ -38,7 +38,7 @@
   .project p { margin: .25rem 0; color: var(--muted); }
   footer.wrap { padding-top: 3rem; padding-bottom: 3rem; }
   header .wrap { display: grid; grid-template-columns: 1fr 15rem; gap: 2rem; align-items: center; }
-  .columns { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: start; }
+  .columns { display: grid; grid-template-columns: minmax(25rem, 1fr) 1.7fr; gap: 3rem; align-items: start; }
   .photo {
     margin: 0; position: relative; display: grid; place-items: center; overflow: hidden;
     aspect-ratio: 1; border: 2px dashed var(--line); border-radius: 6px;
@@ -57,7 +57,7 @@
   figure.graph { margin: 0; font-size: .85rem; color: var(--muted); }
   .graph a { margin: 0; }
   .graph img { display: block; width: 100%; height: auto; border-radius: 4px; background: #fff; }
-  @media (max-width: 60rem) { .columns { grid-template-columns: 1fr; gap: 0; } }
+  @media (max-width: 68rem) { .columns { grid-template-columns: 1fr; gap: 0; } }
   @media (max-width: 30rem) { .graphs { grid-template-columns: 1fr; } }
   .links { display: flex; flex-wrap: wrap; gap: 1.25rem; width: fit-content; margin-top: .75rem; background: var(--bg); }
 </style>
@@ -119,13 +119,15 @@
     <h3>Modeling COVID-19 in Tulare County</h3>
     <p>How well can four differential equations describe a real outbreak? A teammate and I fit an SIRD model in Python to county case and death data starting April 2020.</p>
     <div class="graphs">
-      <figure class="graph"><a href="sird-sim.png"><img src="sird-sim.png" alt="Starting point: a simulated SIRD model"></a><figcaption>Starting point: a simulated SIRD model</figcaption></figure>
-      <figure class="graph"><a href="sird-compartments.png"><img src="sird-compartments.png" alt="The four groups in the final model"></a><figcaption>The four groups in the final model</figcaption></figure>
-      <figure class="graph"><a href="cases-constant.png"><img src="cases-constant.png" alt="Cases: constant rates"></a><figcaption>Cases: constant rates</figcaption></figure>
-      <figure class="graph"><a href="cases-final.png"><img src="cases-final.png" alt="Cases: declining rates"></a><figcaption>Cases: declining rates</figcaption></figure>
-      <figure class="graph"><a href="deaths-constant.png"><img src="deaths-constant.png" alt="Deaths: constant rates"></a><figcaption>Deaths: constant rates</figcaption></figure>
-      <figure class="graph"><a href="deaths-final.png"><img src="deaths-final.png" alt="Deaths: declining rates"></a><figcaption>Deaths: declining rates</figcaption></figure>
+      <figure class="graph"><a href="cases-final.png"><img src="cases-final.png" alt="Cases: final fit"></a><figcaption>Cases: final fit</figcaption></figure>
+      <figure class="graph"><a href="deaths-final.png"><img src="deaths-final.png" alt="Deaths: final fit"></a><figcaption>Deaths: final fit</figcaption></figure>
     </div>
+    <p><strong>Final results</strong> (about 160 days from April 1, 2020):</p>
+    <ul>
+      <li>With rates that decline over time, the model follows both curves much more closely than with constant rates.</li>
+      <li>Cases at the end: about 15,760 fitted vs. 14,700 recorded (7% high).</li>
+      <li>Deaths at the end: about 234 fitted vs. 249 recorded (6% low).</li>
+    </ul>
     <p>We began with fixed rates, then let transmission and mortality decline over time. It was a learning project, and AI tools helped along the way, so <strong>I put in the time to read the code line by line until I understood it, and wrote the analysis of how it works on my own.</strong> I also made the abstract and poster, and was the primary presenter at the 47th Annual Central California Research Symposium at Fresno State.</p>
     <a href="https://colab.research.google.com/github/DatDao0/DatDao0.github.io/blob/main/covid-sird.ipynb">Colab notebook</a>
     <a href="https://docs.google.com/document/d/18dsqnHdYvA7lTCKeCEplFoTvhRJ6hRgd3l5WVLyGR4s/edit">My line-by-line code analysis</a>
@@ -143,7 +145,8 @@
       <li>Testing and debugging against an automated checker</li>
     </ul>
     <div class="graphs">
-      <figure class="graph" style="grid-column: 1 / -1"><a href="cpp-grid.png"><img src="cpp-grid.png" alt="The grid from the taxi-chase task, plotted for one input"></a><figcaption>The grid from the taxi-chase task, plotted for one input</figcaption></figure>
+      <figure class="graph"><a href="cpp-grid.png"><img src="cpp-grid.png" alt="Sample output for one task: the taxi-chase grid (E3 = 59)"></a><figcaption>Sample output for one task: the taxi-chase grid (E3 = 59)</figcaption></figure>
+      <figure class="graph"><a href="cpp-runs.png"><img src="cpp-runs.png" alt="Sample output from my functions on the assignment’s examples"></a><figcaption>Sample output from my functions on the assignment’s examples</figcaption></figure>
     </div>
     <p>My solution passed all 500 cases in the provided test checker.</p>
   </div>
