@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dat | UC Berkeley</title>
+<title>Dat Dao</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -46,12 +46,13 @@
   }
   .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .photo:has(img) { border: 0; }
-  .shot { aspect-ratio: 16 / 9; margin-bottom: .75rem; }
+  .shot { aspect-ratio: 868 / 570; margin-bottom: .75rem; }
   @media (max-width: 42rem) {
     header .wrap, .columns { grid-template-columns: 1fr; }
     header .photo { max-width: 15rem; }
     .columns { gap: 0; }
   }
+  .project a { margin-right: 1rem; }
 </style>
 </head>
 <body>
@@ -60,42 +61,64 @@
   <div class="wrap">
     <div>
       <h1>Dat Dao</h1>
-      <p>I’m an undergraduate at UC Berkeley majoring in Applied Mathematics. I am interested in mathematical modeling, forecasting, and optimization.</p>
+      <p>Undergraduate studying applied mathematics at UC Berkeley.</p>
     </div>
-    <!-- Picture of you: upload a file named photo.jpg -->
-    <figure class="photo">Add photo.jpg<img src="photo.jpg" alt="Photo of Dat" onerror="this.remove()"></figure>
+    <figure class="photo"><img src="photo.jpg" alt="Dat Dao"></figure>
   </div>
 </header>
 
 <main class="wrap columns">
   <section>
-  <h2>About</h2>
-  <!-- EDIT: write 2 or 3 sentences about yourself -->
-  <p>Write a little about what you study, what you’re curious about, and what you’re looking for.</p>
+  <h2>Interests</h2>
+  <div class="project">
+    <h3>Mathematical modeling</h3>
+    <p>I want to see how math applies to the real world. Fitting an epidemic model to COVID-19 data was my way into the mechanics behind it.</p>
+  </div>
+  <div class="project">
+    <h3>AI</h3>
+    <p>I keep up with new developments through videos and articles, experiment with open-source AI software, and have run an embedding model on my own laptop.</p>
+    <p>Next up: running different local models, trying agent harnesses like OpenCode and Hermes Agent, and learning how jailbroken and abliterated models work.</p>
+  </div>
 
-  <h2>Skills</h2>
-  <p>Python, SQL</p>
+  <h2>Hobbies</h2>
+  <div class="project">
+    <!-- Upload typing.jpg to replace the placeholder -->
+    <figure class="photo shot">Add typing.jpg<img src="typing.jpg" alt="My typing results" onerror="this.remove()"></figure>
+    <h3>Typing</h3>
+    <p>I enjoy testing my typing speed on Monkeytype.</p>
+    <a href="https://monkeytype.com/profile/1">My Monkeytype profile</a>
+  </div>
+  <div class="project">
+    <!-- Upload keyboard.jpg to replace the placeholder -->
+    <figure class="photo shot">Add keyboard.jpg<img src="keyboard.jpg" alt="My keyboard" onerror="this.remove()"></figure>
+    <h3>Mechanical keyboards</h3>
+    <p>I enjoy mechanical keyboards.</p>
+  </div>
   </section>
 
   <section>
   <h2>Projects</h2>
-  <!-- EDIT: copy this whole block to add more projects -->
   <div class="project">
-    <!-- Project picture (a chart works well): upload project.jpg -->
-    <figure class="photo shot">Add project.jpg<img src="project.jpg" alt="Project preview" onerror="this.remove()"></figure>
-    <h3>Project name</h3>
-    <p>What question did you answer, what data or methods did you use, and what did you find?</p>
-    <!-- EDIT: later, put your notebook link here -->
-    <a href="#">View the notebook</a>
+    <figure class="photo shot"><img src="project.jpg" alt="Chart of actual and fitted COVID-19 cases in Tulare County"></figure>
+    <h3>Modeling COVID-19 in Tulare County</h3>
+    <p>How well can four differential equations describe a real outbreak? A teammate and I fit an SIRD model (susceptible, infected, recovered, deceased) in Python to county case and death data starting April 2020.</p>
+    <p>We began with fixed rates, then let transmission and mortality decline over time. It was a learning project, built with help from AI tools: I worked on and studied the code, made the abstract and poster, and was the primary presenter at the 47th Annual Central California Research Symposium at Fresno State.</p>
+    <a href="https://github.com/DatDao0/DatDao0.github.io/blob/main/covid-sird.ipynb">Notebook</a>
+    <a href="https://docs.google.com/document/d/18dsqnHdYvA7lTCKeCEplFoTvhRJ6hRgd3l5WVLyGR4s/edit">Write-up</a>
+    <a href="https://docs.google.com/presentation/d/1UEKL8p6bBPt_AFs5kEQOFCi1UhryU5hmzu3k_EZCwEk/edit">Poster</a>
+  </div>
+  <div class="project">
+    <h3>A Study in Pink, in C++</h3>
+    <p>After teaching myself C++, I took on a friend’s programming assignment from Ho Chi Minh City University of Technology for practice. It turns a Sherlock Holmes case into five tasks: game-style rules, a route simulation, a grid chase, password checking and finding the most frequent password.</p>
+    <p>My solution passed all 500 cases in the provided test checker.</p>
   </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <!-- EDIT: replace with your real email and usernames -->
   <a href="mailto:datdao@berkeley.edu">Email</a> &nbsp;
   <a href="https://github.com/DatDao0">GitHub</a> &nbsp;
-  <a href="https://www.linkedin.com/in/datdao412">LinkedIn</a>
+  <a href="https://www.linkedin.com/in/datdao412/">LinkedIn</a>
 </footer>
 
 </body>
