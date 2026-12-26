@@ -19,7 +19,7 @@
     margin: 0; background: var(--bg); color: var(--text);
     font: 1.05rem/1.6 "Bricolage Grotesque", system-ui, sans-serif;
   }
-  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
   header {
     padding: 5rem 0 3rem; border-bottom: 1px solid var(--line);
     background-image: linear-gradient(var(--line) 1px, transparent 1px),
@@ -38,7 +38,7 @@
   .project p { margin: .25rem 0; color: var(--muted); }
   footer.wrap { padding-top: 3rem; padding-bottom: 3rem; }
   header .wrap { display: grid; grid-template-columns: 1fr 15rem; gap: 2rem; align-items: center; }
-  .columns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3.5rem; align-items: start; }
+  .columns { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem; align-items: start; }
   .photo {
     margin: 0; position: relative; display: grid; place-items: center; overflow: hidden;
     aspect-ratio: 1; border: 2px dashed var(--line); border-radius: 6px;
@@ -48,11 +48,18 @@
   .photo:has(img) { border: 0; }
   .shot { aspect-ratio: 868 / 570; margin-bottom: .75rem; }
   @media (max-width: 42rem) {
-    header .wrap, .columns { grid-template-columns: 1fr; }
+    header .wrap { grid-template-columns: 1fr; }
     header .photo { max-width: 15rem; }
-    .columns { gap: 0; }
   }
-  .project a { margin-right: 1rem; }
+  .project > a { margin-right: 1rem; }
+  .project ul { margin: .4rem 0; padding-left: 1.2rem; color: var(--muted); }
+  .graphs { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .75rem 0; align-items: end; }
+  figure.graph { margin: 0; font-size: .85rem; color: var(--muted); }
+  .graph a { margin: 0; }
+  .graph img { display: block; width: 100%; height: auto; border-radius: 4px; background: #fff; }
+  @media (max-width: 60rem) { .columns { grid-template-columns: 1fr; gap: 0; } }
+  @media (max-width: 30rem) { .graphs { grid-template-columns: 1fr; } }
+  .links { display: flex; flex-wrap: wrap; gap: 1.25rem; width: fit-content; margin-top: .75rem; background: var(--bg); }
 </style>
 </head>
 <body>
@@ -62,6 +69,11 @@
     <div>
       <h1>Dat Dao</h1>
       <p>UC Berkeley Applied Mathematics undergraduate.</p>
+      <nav class="links">
+        <a href="mailto:datdao@berkeley.edu">Email</a>
+        <a href="https://github.com/DatDao0">GitHub</a>
+        <a href="https://www.linkedin.com/in/datdao412/">LinkedIn</a>
+      </nav>
     </div>
     <figure class="photo"><img src="photo.jpg" alt="Dat Dao"></figure>
   </div>
@@ -72,22 +84,26 @@
   <h2>Interests</h2>
   <div class="project">
     <h3>Mathematical modeling and optimization</h3>
-    <p>I'm curious on how mathematics can be applied to the real world, and how accurate will that be.</p>
-    <p>By fitting an epidemic model to COVID-19 data, I got to see some of the underlying mechanics of optimizing the parameters of a mathematical model to match real world data, and how good of an estimate it is.</p>
+    <ul>
+      <li>I'm curious on how mathematics can be applied to the real world, and how accurate will that be.</li>
+      <li>By fitting an epidemic model to COVID-19 data, I got to see some of the underlying mechanics of optimizing the parameters of a mathematical model to match real world data, and how good of an estimate it is.</li>
+    </ul>
   </div>
   <div class="project">
     <h3>AI</h3>
-    <p>I like experimenting with open-source AI software, I have tried LearnHarness and DeepTutor.</p>
-    <p>I ran an embedding model (qwen3-embedding:0.6b) on my laptop through Ollama.</p>
-    <p>I keep up with new developments through videos and articles.</p>
-    <p>Next up: running different local models, trying agent harnesses like OpenCode and Hermes Agent, and explore jailbroken and abliterated models.</p>
+    <ul>
+      <li>I like experimenting with open-source AI software, I have tried <a href="https://github.com/amosblomqvist/learnharness">LearnHarness</a> and <a href="https://github.com/HKUDS/DeepTutor">DeepTutor</a>.</li>
+      <li>I ran an embedding model (qwen3-embedding:0.6b) on my laptop through Ollama.</li>
+      <li>I keep up with new developments through videos and articles.</li>
+      <li>Next up: running different local models, trying agent harnesses like OpenCode and Hermes Agent, and explore jailbroken and abliterated models.</li>
+    </ul>
   </div>
 
   <h2>Hobbies</h2>
   <div class="project">
     <h3>Typing</h3>
     <p>I enjoy typing for fun :)</p>
-    <a href="https://monkeytype.com/profile/1.">My Monkeytype profile</a>
+    <a href="https://monkeytype.com/profile/1">My Monkeytype profile</a>
   </div>
   <div class="project">
     <h3>Mechanical keyboards</h3>
@@ -100,27 +116,39 @@
   <section>
   <h2>Projects</h2>
   <div class="project">
-    <figure class="photo shot"><img src="project.jpg" alt="Chart of actual and fitted COVID-19 cases in Tulare County"></figure>
     <h3>Modeling COVID-19 in Tulare County</h3>
     <p>How well can four differential equations describe a real outbreak? A teammate and I fit an SIRD model in Python to county case and death data starting April 2020.</p>
-    <p>We began with fixed rates, then let transmission and mortality decline over time. It was a learning project, built with help from AI tools: I worked on and studied the code, made the abstract and poster, and was the primary presenter at the 47th Annual Central California Research Symposium at Fresno State.</p>
-    <a href="https://github.com/DatDao0/DatDao0.github.io/blob/main/covid-sird.ipynb">Notebook</a>
-    <a href="https://docs.google.com/document/d/18dsqnHdYvA7lTCKeCEplFoTvhRJ6hRgd3l5WVLyGR4s/edit">Write-up</a>
+    <div class="graphs">
+      <figure class="graph"><a href="sird-sim.png"><img src="sird-sim.png" alt="Starting point: a simulated SIRD model"></a><figcaption>Starting point: a simulated SIRD model</figcaption></figure>
+      <figure class="graph"><a href="sird-compartments.png"><img src="sird-compartments.png" alt="The four groups in the final model"></a><figcaption>The four groups in the final model</figcaption></figure>
+      <figure class="graph"><a href="cases-constant.png"><img src="cases-constant.png" alt="Cases: constant rates"></a><figcaption>Cases: constant rates</figcaption></figure>
+      <figure class="graph"><a href="cases-final.png"><img src="cases-final.png" alt="Cases: declining rates"></a><figcaption>Cases: declining rates</figcaption></figure>
+      <figure class="graph"><a href="deaths-constant.png"><img src="deaths-constant.png" alt="Deaths: constant rates"></a><figcaption>Deaths: constant rates</figcaption></figure>
+      <figure class="graph"><a href="deaths-final.png"><img src="deaths-final.png" alt="Deaths: declining rates"></a><figcaption>Deaths: declining rates</figcaption></figure>
+    </div>
+    <p>We began with fixed rates, then let transmission and mortality decline over time. It was a learning project, and AI tools helped along the way, so <strong>I put in the time to read the code line by line until I understood it, and wrote the analysis of how it works on my own.</strong> I also made the abstract and poster, and was the primary presenter at the 47th Annual Central California Research Symposium at Fresno State.</p>
+    <a href="https://colab.research.google.com/github/DatDao0/DatDao0.github.io/blob/main/covid-sird.ipynb">Colab notebook</a>
+    <a href="https://docs.google.com/document/d/18dsqnHdYvA7lTCKeCEplFoTvhRJ6hRgd3l5WVLyGR4s/edit">My line-by-line code analysis</a>
     <a href="https://docs.google.com/presentation/d/1UEKL8p6bBPt_AFs5kEQOFCi1UhryU5hmzu3k_EZCwEk/edit">Poster</a>
   </div>
   <div class="project">
     <h3>A Study in Pink, in C++</h3>
-    <p>After teaching myself C++, I took on a friend’s programming assignment from Ho Chi Minh City University of Technology for practice. It turns a Sherlock Holmes case into five tasks: game-style rules, a route simulation, a grid chase, password checking and finding the most frequent password.</p>
+    <p>After teaching myself C++, I took on a friend’s programming assignment from Ho Chi Minh City University of Technology for practice. In it, I worked with:</p>
+    <ul>
+      <li>Conditional logic and loops to turn detailed game rules into code</li>
+      <li>Functions with pass-by-reference, plus helpers to keep values in range</li>
+      <li>2D arrays: building a 10×10 grid and searching its diagonals</li>
+      <li>String processing to validate passwords</li>
+      <li>Counting frequencies with arrays to find the most common password</li>
+      <li>Testing and debugging against an automated checker</li>
+    </ul>
+    <div class="graphs">
+      <figure class="graph" style="grid-column: 1 / -1"><a href="cpp-grid.png"><img src="cpp-grid.png" alt="The grid from the taxi-chase task, plotted for one input"></a><figcaption>The grid from the taxi-chase task, plotted for one input</figcaption></figure>
+    </div>
     <p>My solution passed all 500 cases in the provided test checker.</p>
   </div>
   </section>
 </main>
-
-<footer class="wrap">
-  <a href="mailto:datdao@berkeley.edu">Email</a> &nbsp;
-  <a href="https://github.com/DatDao0">GitHub</a> &nbsp;
-  <a href="https://www.linkedin.com/in/datdao412/">LinkedIn</a>
-</footer>
 
 </body>
 </html>
