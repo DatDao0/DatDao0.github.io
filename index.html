@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dat | UC Berkeley</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfcfe; --text: #13233a; --muted: #52627a;
+    --accent: #003262; --mark: #fdb515; --line: #dbe3ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0c1626; --text: #e8eef7; --muted: #9fb0c8; --accent: #8fc1ff; --line: #25344d; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 1.05rem/1.6 "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+  header {
+    padding: 5rem 0 3rem; border-bottom: 1px solid var(--line);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  h1 {
+    display: inline-block; margin: 0 0 1rem; font-size: clamp(3rem, 12vw, 5rem);
+    line-height: 1; border-bottom: .5rem solid var(--mark);
+  }
+  h2 { font-size: 1.4rem; margin: 3rem 0 .75rem; }
+  h3 { margin: 0; font-size: 1.1rem; }
+  header p { margin: 0; max-width: 30rem; background: var(--bg); }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  .project { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .project p { margin: .25rem 0; color: var(--muted); }
+  footer.wrap { padding-top: 3rem; padding-bottom: 3rem; }
+  header .wrap { display: grid; grid-template-columns: 1fr 15rem; gap: 2rem; align-items: center; }
+  .columns { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3.5rem; align-items: start; }
+  .photo {
+    margin: 0; position: relative; display: grid; place-items: center; overflow: hidden;
+    aspect-ratio: 1; border: 2px dashed var(--line); border-radius: 6px;
+    background: var(--bg); color: var(--muted); font-size: .9rem;
+  }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo:has(img) { border: 0; }
+  .shot { aspect-ratio: 16 / 9; margin-bottom: .75rem; }
+  @media (max-width: 42rem) {
+    header .wrap, .columns { grid-template-columns: 1fr; }
+    header .photo { max-width: 15rem; }
+    .columns { gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Dat</h1>
+      <p>I’m an undergraduate at UC Berkeley. I work with Python and SQL.</p>
+    </div>
+    <!-- Picture of you: upload a file named photo.jpg -->
+    <figure class="photo">Add photo.jpg<img src="photo.jpg" alt="Photo of Dat" onerror="this.remove()"></figure>
+  </div>
+</header>
+
+<main class="wrap columns">
+  <section>
+  <h2>About</h2>
+  <!-- EDIT: write 2 or 3 sentences about yourself -->
+  <p>Write a little about what you study, what you’re curious about, and what you’re looking for.</p>
+
+  <h2>Skills</h2>
+  <p>Python, SQL</p>
+  </section>
+
+  <section>
+  <h2>Projects</h2>
+  <!-- EDIT: copy this whole block to add more projects -->
+  <div class="project">
+    <!-- Project picture (a chart works well): upload project.jpg -->
+    <figure class="photo shot">Add project.jpg<img src="project.jpg" alt="Project preview" onerror="this.remove()"></figure>
+    <h3>Project name</h3>
+    <p>What question did you answer, what data or methods did you use, and what did you find?</p>
+    <!-- EDIT: later, put your notebook link here -->
+    <a href="#">View the notebook</a>
+  </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <!-- EDIT: replace with your real email and usernames -->
+  <a href="mailto:you@berkeley.edu">Email</a> &nbsp;
+  <a href="https://github.com/YOUR-USERNAME">GitHub</a> &nbsp;
+  <a href="https://www.linkedin.com/in/YOUR-NAME">LinkedIn</a>
+</footer>
+
+</body>
+</html>
