@@ -64,6 +64,7 @@
   .split img { display: block; width: 100%; height: auto; border-radius: 4px; }
   .split nav { display: flex; flex-direction: column; justify-content: space-evenly; align-items: flex-start; padding-left: 1.5rem; font-size: 1.15rem; }
   @media (max-width: 30rem) { .split { grid-template-columns: 1fr; } .split nav { gap: .75rem; padding-left: 0; } }
+  .keeb { display: block; width: 100%; height: auto; margin: .75rem 0; border-radius: 6px; }
 </style>
 </head>
 <body>
@@ -112,9 +113,8 @@
   <div class="project">
     <h3>Mechanical keyboards</h3>
     <p>I have an obsession with mechanical keyboards, here is my beautiful NEO65.</p>
-    <!-- Upload keeb1.jpg and keeb2.jpg to replace the placeholders -->
-    <figure class="photo shot">Add keeb1.jpg<img src="keeb1.jpg" alt="My NEO65 keyboard" onerror="this.remove()"></figure>
-    <figure class="photo shot">Add keeb2.jpg<img src="keeb2.jpg" alt="My NEO65 keyboard" onerror="this.remove()"></figure>
+    <img class="keeb" src="keeb1.jpg" alt="My NEO65 keyboard">
+    <img class="keeb" src="keeb2.jpg" alt="My NEO65 keyboard">
   </div>
   </section>
 
